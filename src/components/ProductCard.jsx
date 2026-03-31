@@ -30,7 +30,7 @@ const ProductCard = ({ product }) => {
         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4 backdrop-blur-sm">
           <button 
             onClick={handleAddToCart}
-            className="p-4 bg-indigo-600 rounded-full text-white shadow-xl hover:bg-indigo-500 active:scale-90 transition-all font-bold flex items-center gap-2"
+            className="p-4 bg-orange-600 rounded-full text-white shadow-xl hover:bg-orange-500 active:scale-90 transition-all font-bold flex items-center gap-2"
           >
             <PlusCircle size={24} />
             <span>Add to Cart</span>
@@ -46,7 +46,7 @@ const ProductCard = ({ product }) => {
       <div className="p-6 flex flex-col flex-grow justify-between bg-white dark:bg-slate-800">
         <div>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs uppercase tracking-widest font-black text-indigo-500 opacity-60">
+            <span className="text-xs uppercase tracking-widest font-black text-orange-500 opacity-60">
               {product.category}
             </span>
             <div className="flex items-center gap-1.5 text-yellow-500">
@@ -54,7 +54,7 @@ const ProductCard = ({ product }) => {
                <span className="text-xs font-black text-slate-600 dark:text-slate-400">{product.rating}</span>
             </div>
           </div>
-          <h3 className="text-xl font-black mb-3 line-clamp-1 group-hover:text-indigo-600 transition-colors">
+          <h3 className="text-xl font-black mb-3 line-clamp-1 group-hover:text-orange-600 transition-colors">
             {product.title}
           </h3>
         </div>
@@ -70,7 +70,7 @@ const ProductCard = ({ product }) => {
           </div>
           <Link 
             to={`/product/${product.id}`}
-            className="p-3 bg-slate-100 dark:bg-slate-700 rounded-2xl hover:bg-indigo-100 dark:hover:bg-indigo-900/30 text-indigo-600 transition-all"
+            className="p-3 bg-slate-100 dark:bg-slate-700 rounded-2xl hover:bg-orange-100 dark:hover:bg-orange-900/30 text-orange-600 transition-all"
           >
             <Eye size={20} />
           </Link>

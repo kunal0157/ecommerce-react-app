@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchProducts, fetchCategories, setCategory, setSkip } from '../redux/slices/productSlice';
 import ProductCard from '../components/ProductCard';
-import { ChevronLeft, ChevronRight, Filters, Search, LayoutGrid, List } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Filter, Search, LayoutGrid, List, Package } from 'lucide-react';
 
 const Home = () => {
   const dispatch = useDispatch();
@@ -38,7 +38,7 @@ const Home = () => {
         </div>
         <button 
           onClick={() => dispatch(fetchProducts({ limit, skip, category: currentCategory }))}
-          className="px-6 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition-all font-semibold shadow-lg shadow-indigo-600/20"
+          className="px-6 py-2 bg-orange-600 text-white rounded-full hover:bg-orange-700 transition-all font-semibold shadow-lg shadow-orange-600/20"
         >
           Try Again
         </button>
@@ -47,25 +47,26 @@ const Home = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto space-y-12">
+    <div className="max-w-7xl mx-auto space-y-6">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl bg-indigo-900 p-8 md:p-16 text-white shadow-2xl">
-        <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-96 h-96 bg-indigo-500 rounded-full blur-[100px] opacity-40"></div>
-        <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-96 h-96 bg-indigo-400 rounded-full blur-[100px] opacity-30"></div>
+      <section className="relative overflow-hidden rounded-3xl bg-slate-900 px-8 py-16 md:px-16 md:py-24 text-white shadow-xl">
+        <div className="absolute top-0 right-0 w-full h-full opacity-20 pointer-events-none">
+          <div className="absolute top-10 right-10 w-64 h-64 bg-orange-500 rounded-full blur-[100px]"></div>
+          <div className="absolute bottom-10 left-10 w-96 h-96 bg-blue-500 rounded-full blur-[120px]"></div>
+        </div>
         
         <div className="relative z-10 max-w-2xl">
-          <span className="inline-block px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-widest mb-6 border border-white/10">
-            Season Sale Is Live
+          <span className="inline-block px-4 py-1 bg-orange-600 rounded-full text-[10px] font-black uppercase tracking-widest mb-6">
+            Exclusive Deals This Week
           </span>
-          <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight">
-            Discover Your <span className="text-indigo-400">Next Favorite</span> Item
+          <h1 className="text-5xl md:text-7xl font-black mb-8 leading-tight tracking-tight">
+            Premium Goods for <br />
+            <span className="text-orange-500">Every Lifestyle.</span>
           </h1>
-          <p className="text-lg text-indigo-100/80 mb-8 max-w-lg">
-            Curated collections of premium products from across the globe. Seamless shopping experience, just for you.
+          <p className="text-xl text-slate-300 mb-10 max-w-lg font-medium leading-relaxed">
+            Shop the latest trends in electronics, fashion, and home essentials. Quality guaranteed, delivered to your door.
           </p>
-          <button className="px-8 py-4 bg-white text-indigo-900 rounded-2xl font-black text-lg hover:bg-slate-100 transition-all shadow-xl active:scale-95">
-            Shop Collections
-          </button>
+
         </div>
       </section>
 
@@ -74,7 +75,7 @@ const Home = () => {
         {/* sidebar filters */}
         <aside className="space-y-8 sticky top-24 h-fit">
           <div className="flex items-center gap-2 mb-6">
-            <Search size={24} className="text-indigo-600" />
+            <Search size={24} className="text-orange-600" />
             <h2 className="text-xl font-black">Categories</h2>
           </div>
           
@@ -83,7 +84,7 @@ const Home = () => {
               onClick={() => handleCategoryChange('')}
               className={`text-left px-5 py-3 rounded-2xl text-sm font-bold transition-all ${
                 currentCategory === '' 
-                  ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-600/20 translate-x-2'
+                  ? 'bg-orange-600 text-white shadow-xl shadow-orange-600/20 translate-x-2'
                   : 'hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400'
               }`}
             >
@@ -95,7 +96,7 @@ const Home = () => {
                 onClick={() => handleCategoryChange(cat.slug || cat)}
                 className={`text-left px-5 py-3 rounded-2xl text-sm font-bold transition-all capitalize ${
                   currentCategory === (cat.slug || cat)
-                    ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-600/20 translate-x-2'
+                    ? 'bg-orange-600 text-white shadow-xl shadow-orange-600/20 translate-x-2'
                     : 'hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -134,17 +135,17 @@ const Home = () => {
                   <button
                     disabled={currentPage === 1}
                     onClick={() => handlePageChange(skip - limit)}
-                    className="p-3 rounded-2xl bg-white dark:bg-slate-800 border dark:border-slate-700 disabled:opacity-30 disabled:cursor-not-allowed hover:border-indigo-500 transition-all shadow-sm"
+                    className="p-3 rounded-2xl bg-white dark:bg-slate-800 border dark:border-slate-700 disabled:opacity-30 disabled:cursor-not-allowed hover:border-orange-500 transition-all shadow-sm"
                   >
                     <ChevronLeft size={24} />
                   </button>
-                  <span className="text-lg font-black bg-indigo-100 dark:bg-indigo-900/30 px-6 py-2 rounded-2xl text-indigo-600">
+                  <span className="text-lg font-black bg-orange-100 dark:bg-orange-900/30 px-6 py-2 rounded-2xl text-orange-600">
                     Page {currentPage} of {totalPages}
                   </span>
                   <button
                     disabled={currentPage === totalPages}
                     onClick={() => handlePageChange(skip + limit)}
-                    className="p-3 rounded-2xl bg-white dark:bg-slate-800 border dark:border-slate-700 disabled:opacity-30 disabled:cursor-not-allowed hover:border-indigo-500 transition-all shadow-sm"
+                    className="p-3 rounded-2xl bg-white dark:bg-slate-800 border dark:border-slate-700 disabled:opacity-30 disabled:cursor-not-allowed hover:border-orange-500 transition-all shadow-sm"
                   >
                     <ChevronRight size={24} />
                   </button>

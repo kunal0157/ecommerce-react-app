@@ -32,16 +32,16 @@ const Cart = () => {
         <motion.div 
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="p-12 bg-indigo-50 dark:bg-indigo-900/10 rounded-[3rem] border-4 border-dashed border-indigo-200 dark:border-indigo-800"
+          className="p-12 bg-orange-50 dark:bg-orange-900/10 rounded-[3rem] border-4 border-dashed border-orange-200 dark:border-orange-800"
         >
-          <div className="bg-indigo-600 p-6 rounded-full text-white shadow-2xl shadow-indigo-600/30 mb-8 inline-block animate-pulse">
+          <div className="bg-orange-600 p-6 rounded-full text-white shadow-2xl shadow-orange-600/30 mb-8 inline-block animate-pulse">
             <ShoppingBag size={48} />
           </div>
           <h2 className="text-4xl font-black mb-4">Your Cart is Empty</h2>
           <p className="text-xl text-slate-500 max-w-sm mb-12">Looks like you haven't added anything to your cart yet.</p>
           <Link 
             to="/" 
-            className="inline-flex items-center gap-3 px-10 py-5 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-3xl shadow-xl shadow-indigo-600/30 transition-all active:scale-95"
+            className="inline-flex items-center gap-3 px-10 py-5 bg-orange-600 hover:bg-orange-700 text-white font-black rounded-3xl shadow-xl shadow-orange-600/30 transition-all active:scale-95"
           >
             <span>Start Shopping</span>
             <ArrowRight size={24} />
@@ -53,13 +53,13 @@ const Cart = () => {
 
   return (
     <div className="max-w-7xl mx-auto space-y-12 mb-24">
-      <Link to="/" className="inline-flex items-center gap-2 text-indigo-600 font-black hover:gap-3 transition-all mb-4 group">
+      <Link to="/" className="inline-flex items-center gap-2 text-orange-600 font-black hover:gap-3 transition-all mb-4 group">
         <ChevronLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
         <span>Continue Shopping</span>
       </Link>
       
       <h1 className="text-4xl font-black tracking-tight flex items-center gap-4">
-        Shopping Cart <span className="text-indigo-600 opacity-30">({cartCount})</span>
+        Shopping Cart <span className="text-orange-600 opacity-30">({cartCount})</span>
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-12 items-start">
@@ -80,12 +80,12 @@ const Cart = () => {
                 </div>
                 
                 <div className="flex-grow text-center md:text-left">
-                  <span className="text-[10px] uppercase font-black tracking-widest text-indigo-500 mb-1 inline-block">{item.category}</span>
+                  <span className="text-[10px] uppercase font-black tracking-widest text-orange-500 mb-1 inline-block">{item.category}</span>
                   <h3 className="text-xl font-black mb-1">{item.title}</h3>
                   <p className="text-sm font-bold text-slate-400 line-clamp-2 md:line-clamp-1 max-w-md">{item.description}</p>
                   
                   <div className="mt-4 flex items-center justify-center md:justify-start gap-4">
-                    <span className="text-2xl font-black text-indigo-600">${item.price}</span>
+                    <span className="text-2xl font-black text-orange-600">${item.price}</span>
                     <span className="text-xs font-black px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-lg">-{Math.round(item.discountPercentage)}%</span>
                   </div>
                 </div>
@@ -94,7 +94,7 @@ const Cart = () => {
                    <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-700 p-1.5 rounded-2xl shadow-inner border border-slate-200 dark:border-slate-600">
                       <button 
                         onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
-                        className="p-2 hover:bg-white dark:hover:bg-slate-600 rounded-xl transition-all text-indigo-600 shadow-sm disabled:opacity-30"
+                        className="p-2 hover:bg-white dark:hover:bg-slate-600 rounded-xl transition-all text-orange-600 shadow-sm disabled:opacity-30"
                         disabled={item.quantity <= 1}
                       >
                         <Minus size={18} />
@@ -102,7 +102,7 @@ const Cart = () => {
                       <span className="w-10 text-center font-black text-lg">{item.quantity}</span>
                       <button 
                         onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
-                        className="p-2 hover:bg-white dark:hover:bg-slate-600 rounded-xl transition-all text-indigo-600 shadow-sm"
+                        className="p-2 hover:bg-white dark:hover:bg-slate-600 rounded-xl transition-all text-orange-600 shadow-sm"
                       >
                         <Plus size={18} />
                       </button>
@@ -122,7 +122,7 @@ const Cart = () => {
 
         {/* Order Summary */}
         <aside className="sticky top-24 space-y-8">
-           <div className="bg-indigo-600 dark:bg-indigo-600 p-10 rounded-[3rem] text-white shadow-2xl relative overflow-hidden">
+           <div className="bg-orange-600 dark:bg-orange-600 p-10 rounded-[3rem] text-white shadow-2xl relative overflow-hidden">
              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-x-12 -translate-y-12 blur-2xl"></div>
              
              <h3 className="text-2xl font-black mb-8 border-b border-white/20 pb-4">Order Summary</h3>
@@ -148,7 +148,7 @@ const Cart = () => {
 
              <button 
               onClick={handleCheckout}
-              className="w-full bg-white text-indigo-600 py-6 rounded-3xl font-black text-xl hover:scale-[1.02] shadow-xl transition-all active:scale-[0.98] flex items-center justify-center gap-3"
+              className="w-full bg-white text-orange-600 py-6 rounded-3xl font-black text-xl hover:scale-[1.02] shadow-xl transition-all active:scale-[0.98] flex items-center justify-center gap-3"
              >
                <CreditCard size={28} />
                <span>Checkout</span>
@@ -161,7 +161,7 @@ const Cart = () => {
                <input 
                 type="text" 
                 placeholder="PROMO20" 
-                className="flex-grow bg-slate-100 dark:bg-slate-700/50 border-2 border-transparent focus:border-indigo-600 rounded-2xl px-5 font-bold outline-none uppercase placeholder:opacity-30"
+                className="flex-grow bg-slate-100 dark:bg-slate-700/50 border-2 border-transparent focus:border-orange-600 rounded-2xl px-5 font-bold outline-none uppercase placeholder:opacity-30"
                />
                <button className="px-6 py-4 bg-slate-900 dark:bg-slate-700 text-white rounded-2xl font-black hover:bg-slate-800 transition-all">Apply</button>
              </div>

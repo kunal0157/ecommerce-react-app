@@ -6,7 +6,6 @@ import Login from './pages/Login';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import ProductDetails from './pages/ProductDetails';
-import Footer from './components/Footer';
 
 // PrivateRoute component to protect checkout
 const PrivateRoute = ({ children }) => {
@@ -19,23 +18,22 @@ function App() {
     <Router>
       <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors">
         <Navbar />
-        <main className="flex-grow container mx-auto px-4 py-8">
+        <main className="flex-grow container mx-auto px-4 pt-2 pb-8">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
-            <Route 
-              path="/checkout" 
+            <Route
+              path="/checkout"
               element={
                 <PrivateRoute>
                   <Checkout />
                 </PrivateRoute>
-              } 
+              }
             />
           </Routes>
         </main>
-        <Footer />
       </div>
     </Router>
   );

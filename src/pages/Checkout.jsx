@@ -46,7 +46,7 @@ const Checkout = () => {
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-6 text-center">
         <ShoppingBag size={64} className="text-slate-300" />
         <h2 className="text-3xl font-black">Nothing to Checkout</h2>
-        <Link to="/" className="px-10 py-5 bg-indigo-600 text-white font-black rounded-3xl shadow-xl shadow-indigo-600/30">
+        <Link to="/" className="px-10 py-5 bg-orange-600 text-white font-black rounded-3xl shadow-xl shadow-orange-600/30">
           Back to Shopping
         </Link>
       </div>
@@ -92,7 +92,7 @@ const Checkout = () => {
               </div>
 
               <div className="flex flex-col gap-4">
-                <div className="flex items-center gap-4 py-8 px-10 bg-indigo-600 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden group">
+                <div className="flex items-center gap-4 py-8 px-10 bg-orange-600 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-x-12 -translate-y-12 blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                   <Sparkles size={48} className="shrink-0" />
                   <div>
@@ -101,9 +101,9 @@ const Checkout = () => {
                   </div>
                 </div>
 
-                <div className="bg-slate-50 dark:bg-slate-800/50 p-10 rounded-[3rem] border-2 border-dashed border-indigo-100 dark:border-slate-700">
+                <div className="bg-slate-50 dark:bg-slate-800/50 p-10 rounded-[3rem] border-2 border-dashed border-orange-100 dark:border-slate-700">
                   <h3 className="text-xl font-black mb-6 flex items-center gap-3">
-                    <ShoppingBag size={24} className="text-indigo-600" />
+                    <ShoppingBag size={24} className="text-orange-600" />
                     Review Items
                   </h3>
                   <div className="space-y-6 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
@@ -116,7 +116,7 @@ const Checkout = () => {
                           <h4 className="text-sm font-black text-slate-800 dark:text-white line-clamp-1">{item.title}</h4>
                           <span className="text-xs font-bold text-slate-400">Qty: {item.quantity} × ${item.price}</span>
                         </div>
-                        <span className="text-sm font-black text-indigo-600">${item.quantity * item.price}</span>
+                        <span className="text-sm font-black text-orange-600">${item.quantity * item.price}</span>
                       </div>
                     ))}
                   </div>
@@ -127,9 +127,9 @@ const Checkout = () => {
             {/* Right side: Forms */}
             <div className="bg-white dark:bg-slate-900 p-10 rounded-[3rem] shadow-2xl border border-slate-100 dark:border-slate-800">
                <div className="flex items-center gap-6 mb-12">
-                  <div className={`p-4 rounded-3xl font-black text-xl transition-all ${step === 1 ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-600/30' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}`}>1</div>
+                  <div className={`p-4 rounded-3xl font-black text-xl transition-all ${step === 1 ? 'bg-orange-600 text-white shadow-xl shadow-orange-600/30' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}`}>1</div>
                   <div className="h-0.5 flex-grow bg-slate-100 dark:bg-slate-800"></div>
-                  <div className={`p-4 rounded-3xl font-black text-xl transition-all ${step === 2 ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-600/30' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}`}>2</div>
+                  <div className={`p-4 rounded-3xl font-black text-xl transition-all ${step === 2 ? 'bg-orange-600 text-white shadow-xl shadow-orange-600/30' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}`}>2</div>
                </div>
 
                {step === 1 ? (
@@ -138,24 +138,24 @@ const Checkout = () => {
                     <div className="space-y-4">
                        <input 
                         type="text" name="name" placeholder="Full Name" value={formData.name} onChange={handleInputChange} required
-                        className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-indigo-600 rounded-2xl px-6 py-4 font-bold outline-none"
+                        className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-orange-600 rounded-2xl px-6 py-4 font-bold outline-none"
                        />
                        <input 
                         type="email" name="email" placeholder="Email Address" value={formData.email} onChange={handleInputChange} required
-                        className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-indigo-600 rounded-2xl px-6 py-4 font-bold outline-none"
+                        className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-orange-600 rounded-2xl px-6 py-4 font-bold outline-none"
                        />
                        <input 
                         type="text" name="address" placeholder="Shipping Address" value={formData.address} onChange={handleInputChange} required
-                        className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-indigo-600 rounded-2xl px-6 py-4 font-bold outline-none"
+                        className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-orange-600 rounded-2xl px-6 py-4 font-bold outline-none"
                        />
                        <div className="grid grid-cols-2 gap-4">
                          <input 
                           type="text" name="city" placeholder="City" value={formData.city} onChange={handleInputChange} required
-                          className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-indigo-600 rounded-2xl px-6 py-4 font-bold outline-none"
+                          className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-orange-600 rounded-2xl px-6 py-4 font-bold outline-none"
                          />
                          <input 
                           type="text" name="zip" placeholder="ZIP Code" value={formData.zip} onChange={handleInputChange} required
-                          className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-indigo-600 rounded-2xl px-6 py-4 font-bold outline-none"
+                          className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-orange-600 rounded-2xl px-6 py-4 font-bold outline-none"
                          />
                        </div>
                     </div>
@@ -168,27 +168,27 @@ const Checkout = () => {
                 <div className="space-y-6">
                    <h3 className="text-2xl font-black mb-8 flex items-center justify-between">
                      Payment Details
-                     <button onClick={() => setStep(1)} className="text-xs font-black text-indigo-600 underline uppercase tracking-widest">Edit Shipping</button>
+                     <button onClick={() => setStep(1)} className="text-xs font-black text-orange-600 underline uppercase tracking-widest">Edit Shipping</button>
                    </h3>
                    <div className="space-y-4">
                        <input 
                         type="text" name="cardNumber" placeholder="Card Number" value={formData.cardNumber} onChange={handleInputChange}
-                        className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-indigo-600 rounded-2xl px-6 py-4 font-bold outline-none"
+                        className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-orange-600 rounded-2xl px-6 py-4 font-bold outline-none"
                        />
                        <div className="grid grid-cols-2 gap-4">
                          <input 
                           type="text" name="expiry" placeholder="MM / YY" value={formData.expiry} onChange={handleInputChange}
-                          className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-indigo-600 rounded-2xl px-6 py-4 font-bold outline-none"
+                          className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-orange-600 rounded-2xl px-6 py-4 font-bold outline-none"
                          />
                          <input 
                           type="text" name="cvv" placeholder="CVV" value={formData.cvv} onChange={handleInputChange}
-                          className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-indigo-600 rounded-2xl px-6 py-4 font-bold outline-none"
+                          className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-transparent focus:border-orange-600 rounded-2xl px-6 py-4 font-bold outline-none"
                          />
                        </div>
                     </div>
                     <button 
                       onClick={handlePlaceOrder}
-                      className="w-full mt-8 py-5 bg-indigo-600 text-white rounded-2xl font-black text-lg transition-all hover:scale-[1.02] shadow-xl shadow-indigo-600/30 flex items-center justify-center gap-3"
+                      className="w-full mt-8 py-5 bg-orange-600 text-white rounded-2xl font-black text-lg transition-all hover:scale-[1.02] shadow-xl shadow-orange-600/30 flex items-center justify-center gap-3"
                     >
                       <Send size={20} />
                       <span>Place My Order</span>
